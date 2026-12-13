@@ -1,0 +1,85 @@
+﻿feature,group
+n_chars,Длина и размеры частей текста
+n_words,Длина и размеры частей текста
+n_sentences,Длина и размеры частей текста
+n_paragraphs,Длина и размеры частей текста
+avg_word_length,Длина и размеры частей текста
+avg_sentence_length,Длина и размеры частей текста
+avg_paragraph_length,Длина и размеры частей текста
+std_sentence_length,Длина и размеры частей текста
+n_headers,Структура и строки
+n_bold,Разметка и ссылки
+n_italic,Разметка и ссылки
+n_bullet_items,Структура и строки
+n_numbered_items,Структура и строки
+n_code_blocks,Разметка и ссылки
+header_density,Структура и строки
+bold_density,Разметка и ссылки
+italic_density,Разметка и ссылки
+bullet_density,Структура и строки
+numbered_density,Структура и строки
+newline_density,Структура и строки
+bold_text_ratio,Разметка и ссылки
+punctuation_ratio,Пунктуация и прочие признаки
+comma_density,Пунктуация и прочие признаки
+colon_density,Пунктуация и прочие признаки
+dash_density,Пунктуация и прочие признаки
+question_density,Пунктуация и прочие признаки
+unique_word_ratio,Повторы и разнообразие
+repeated_bigram_ratio,Повторы и разнообразие
+uppercase_ratio,Пунктуация и прочие признаки
+digit_ratio,Пунктуация и прочие признаки
+blockquotes_per_1k_chars,Разметка и ссылки
+nested_list_items_per_1k_chars,Структура и строки
+checkboxes_per_1k_chars,Структура и строки
+table_separators_per_1k_chars,Структура и строки
+links_per_1k_chars,Разметка и ссылки
+images_per_1k_chars,Разметка и ссылки
+strikethrough_per_1k_chars,Разметка и ссылки
+horizontal_rules_per_1k_chars,Пунктуация и прочие признаки
+inline_code_per_1k_chars,Структура и строки
+em_dash_per_1k_chars,Пунктуация и прочие признаки
+en_dash_per_1k_chars,Пунктуация и прочие признаки
+unicode_ellipsis_per_1k_chars,Разметка и ссылки
+ascii_ellipsis_per_1k_chars,Пунктуация и прочие признаки
+curly_quotes_per_1k_chars,Разметка и ссылки
+exclamation_per_1k_chars,Пунктуация и прочие признаки
+punct_runs_per_1k_chars,Повторы и разнообразие
+emoji_per_1k_chars,Пунктуация и прочие признаки
+ascii_emoticons_per_1k_chars,Пунктуация и прочие признаки
+opening_acknowledgement,Формулировки и обращения
+opening_roadmap,Формулировки и обращения
+opening_hedge,Формулировки и обращения
+opening_question,Формулировки и обращения
+closing_summary,Формулировки и обращения
+closing_followup,Формулировки и обращения
+transitions_per_1k_chars,Формулировки и обращения
+first_heading_position,Структура и строки
+first_list_position,Структура и строки
+heading_after_intro,Структура и строки
+list_line_ratio,Структура и строки
+max_list_depth,Структура и строки
+longest_list_run,Структура и строки
+paragraph_length_std,Длина и размеры частей текста
+single_sentence_paragraph_ratio,Структура и строки
+you_per_1k_chars,Формулировки и обращения
+your_per_1k_chars,Формулировки и обращения
+you_can_per_1k_chars,Формулировки и обращения
+you_might_want_per_1k_chars,Формулировки и обращения
+closing_question,Формулировки и обращения
+hedges_in_body_per_1k_chars,Формулировки и обращения
+certainty_in_body_per_1k_chars,Формулировки и обращения
+repeated_item_prefix_ratio,Структура и строки
+bold_item_label_ratio,Структура и строки
+repeated_headings,Структура и строки
+has_reference_section,Формулировки и обращения
+numbered_citations,Структура и строки
+link_ratio_at_end,Разметка и ссылки
+n_tokens,Длина и размеры частей текста
+chars_per_token,Длина и размеры частей текста
+n_nonblank_lines,Длина и размеры частей текста
+blank_line_ratio,Структура и строки
+max_line_length,Длина и размеры частей текста
+indented_line_ratio,Структура и строки
+repeated_line_ratio,Структура и строки
+max_char_run,Повторы и разнообразие

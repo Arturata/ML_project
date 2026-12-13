@@ -1,0 +1,18 @@
+{
+  "best_single": "shared_mlp",
+  "best_blend": "lightgbm:0.50+shared_mlp:0.50",
+  "weights": {
+    "lightgbm": 0.5,
+    "shared_mlp": 0.5
+  },
+  "iterations": {
+    "lightgbm": 1188,
+    "difference_mlp": 13,
+    "shared_mlp": 14
+  },
+  "train_pairs": 194497,
+  "validation_pairs": 41551,
+  "torch": "2.13.0.dev20260525+cu132",
+  "lightgbm": "4.6.0",
+  "baseline_model_sha256": "9f47705deb60225236aa9cd8867164aa06c322eeac8a2d874180e76ca0c182c5"
+}

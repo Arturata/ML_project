@@ -1,0 +1,27 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 621.24",
+  "params": {
+    "task_type": "GPU",
+    "devices": "0",
+    "depth": 8,
+    "learning_rate": 0.07,
+    "random_seed": 42,
+    "thread_count": 8,
+    "allow_writing_files": false,
+    "verbose": 100
+  },
+  "runs": [
+    {
+      "target": "overall_score",
+      "trees": 848,
+      "train_pairs": 194497,
+      "val_pairs": 41551
+    },
+    {
+      "target": "aspect_mean",
+      "trees": 848,
+      "train_pairs": 190427,
+      "val_pairs": 40992
+    }
+  ]
+}
