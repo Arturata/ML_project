@@ -1,0 +1,28 @@
+Квантиль,Метод,Признак или условие,Вклад или вес
+0.1,LIME,4.74 < chars_per_token <= 5.20,0.6699840798828841
+0.1,LIME,first_heading_position <= -1.00,0.6409676829403681
+0.1,LIME,numbered_citations <= 0.00,0.55911059138963
+0.1,SHAP,your_per_1k_chars,-0.38545492580791996
+0.1,SHAP,chars_per_token,0.19873713383464872
+0.1,SHAP,you_per_1k_chars,0.1371197384122362
+0.1,Ridge,n_tokens,0.9753181800474781
+0.1,Ridge,n_words,-0.4648357532299147
+0.1,Ridge,n_chars,-0.4253350489630496
+0.5,LIME,numbered_citations <= 0.00,0.7473184077887318
+0.5,LIME,4.74 < chars_per_token <= 5.20,0.6356666763698382
+0.5,LIME,horizontal_rules_per_1k_chars <= 0.00,-0.609650986298969
+0.5,SHAP,chars_per_token,0.2849749950437725
+0.5,SHAP,you_per_1k_chars,0.10825154958234597
+0.5,SHAP,transitions_per_1k_chars,-0.10544215094595545
+0.5,Ridge,list_line_ratio,-0.15944886239302555
+0.5,Ridge,blank_line_ratio,0.13944623994531638
+0.5,Ridge,n_words,0.10083724843565489
+0.9,LIME,chars_per_token <= 4.14,-1.7265054132378426
+0.9,LIME,unicode_ellipsis_per_1k_chars <= 0.00,0.8185955008638451
+0.9,LIME,question_density <= 0.00,0.44764960693127104
+0.9,SHAP,chars_per_token,-1.7787677690501447
+0.9,SHAP,avg_word_length,-0.3200459966347343
+0.9,SHAP,you_per_1k_chars,0.307764185420567
+0.9,Ridge,n_tokens,1.0822643340784934
+0.9,Ridge,chars_per_token,-0.6032909102329156
+0.9,Ridge,n_words,-0.5246953301257421
