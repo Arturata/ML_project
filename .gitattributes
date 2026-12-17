@@ -1,0 +1,5 @@
+results/pairwise/**/lightgbm.txt -text
+*.parquet binary
+*.cbm binary
+*.pt binary
+Pairwise_final.ipynb -text whitespace=cr-at-eol

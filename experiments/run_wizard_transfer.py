@@ -8,9 +8,9 @@ import torch
 from scipy.special import expit
 from sklearn.metrics import log_loss
 
-from run_pairwise import ROOT, default_data_dir
-from run_pairwise_benchmark import KEYS, TARGET, accuracy, evaluate_benchmark, fit_neural, load_data, pair_labels
-from run_pairwise_stage2 import INCUMBENT, previous_probabilities
+from experiments.run_pairwise import ROOT, default_data_dir
+from experiments.run_pairwise_benchmark import KEYS, TARGET, accuracy, evaluate_benchmark, fit_neural, load_data, pair_labels
+from experiments.run_pairwise_stage2 import INCUMBENT, previous_probabilities
 
 
 PROXIES = ('falcon-40b-instruct', 'gpt-3.5-turbo', 'wizardlm-13b')

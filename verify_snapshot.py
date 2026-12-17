@@ -13,6 +13,11 @@ PAIRWISE = Path(__file__).resolve().parent / 'results' / 'pairwise'
 BASELINE = PAIRWISE / 'baseline_v1'
 BENCHMARK = PAIRWISE / 'benchmark_v1'
 TARGET = 'overall_score'
+PUBLISHED_SHA256 = {
+    "lightgbm.txt": "9a45ca85c31cfdf170b13f326412d8ff03a79f466ad7864125788eaebcbda745",
+    "shared_mlp.pt": "8e89fac7b145044484dc49cdf130eee9ec6a419520e46fd631f5c10e27c4a4ac",
+    "test_predictions.csv.gz": "8a3932492f5c94b3d7a2fd473762a2ddd641481e3a46f898e53afc6247e036fb"
+}
 
 
 def require(condition, message):
@@ -46,6 +51,8 @@ def verify():
         require(sha256(path) == manifest[field], f'SHA-256 mismatch: {path.name}')
     require(selection['baseline_model_sha256'] == manifest['baseline_model_sha256'], 'Baseline identity mismatch')
     models = {'lightgbm': 'lightgbm.txt', 'shared_mlp': 'shared_mlp.pt', 'difference_mlp': 'difference_mlp.pt'}
+    for name, expected in PUBLISHED_SHA256.items():
+        require(sha256(BENCHMARK / name) == expected, f'SHA-256 mismatch: {name}')
     weights = selection['weights']
     require(math.isclose(sum(weights.values()), 1.0), 'Ensemble weights must sum to one')
     components = weights.keys() | {selection['best_single']}

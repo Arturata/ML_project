@@ -19,7 +19,7 @@ from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 HELD_OUT = 'wizardlm-70b'
 ASPECTS = ('instruction_following', 'truthfulness', 'honesty', 'helpfulness')
 SEED = 42
@@ -34,20 +34,13 @@ def default_data_dir():
     return local
 
 
-def load_extractor(source):
-    global extract_features
-    scope = {'np': np}
-    exec(compile(source, 'ML_final.ipynb cells 4–6', 'exec'), scope)
-    extract_features = scope['all_features']
-
-
 def extract_batch(texts):
-    return [extract_features(text) for text in texts]
+    from experiments.features import all_features
+    return [all_features(text) for text in texts]
 
 
 def prepare_answers(data_dir, workers):
-    notebook = json.loads((ROOT / 'ML_final.ipynb').read_text(encoding='utf-8'))
-    source = '\n\n'.join(''.join(notebook['cells'][i]['source']) for i in (4, 5, 6))
+    source = Path(__file__).with_name('features.py').read_text(encoding='utf-8')
     source_data = [data_dir / f'{i}.parquet' for i in range(2)]
     digest = hashlib.sha256(source.encode())
     for path in source_data:
@@ -58,6 +51,9 @@ def prepare_answers(data_dir, workers):
     cache_dir.mkdir(parents=True, exist_ok=True)
     cache = cache_dir / f'features-{digest.hexdigest()[:20]}.parquet'
     saved = pd.read_csv(ROOT / 'results' / 'responses.csv.gz', index_col='answer_id')
+    published = ROOT / 'data' / cache.name
+    if published.is_file():
+        cache = published
     if not cache.is_file():
         rows = []
         for path in source_data:
@@ -84,12 +80,11 @@ def prepare_answers(data_dir, workers):
         aspect_mean = ratings.where(ratings.isin([1, 2, 3, 4, 5])).mean(axis=1, skipna=False)
         texts = raw.response.tolist()
         del raw, rows
-        load_extractor(source)
         assert len(extract_batch(texts[:1])[0]) == 84
         print(f'Extracting {len(texts):,} answers with {workers} workers', flush=True)
         batches = (texts[i:i + 256] for i in range(0, len(texts), 256))
         features = []
-        with Pool(workers, initializer=load_extractor, initargs=(source,)) as pool:
+        with Pool(workers) as pool:
             for batch in pool.imap(extract_batch, batches):
                 features.extend(batch)
                 if len(features) % 16384 == 0:

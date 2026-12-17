@@ -11,8 +11,8 @@ import pyarrow.parquet as pq
 from scipy.special import expit
 from sklearn.metrics import log_loss, roc_auc_score
 
-from run_pairwise import HELD_OUT, ROOT, SEED, default_data_dir
-from run_pairwise_benchmark import (
+from experiments.run_pairwise import HELD_OUT, ROOT, SEED, default_data_dir
+from experiments.run_pairwise_benchmark import (
     BENCHMARK, KEYS, TARGET, accuracy, evaluate_benchmark, fit_lightgbm, fit_neural, load_data, pair_labels,
 )
 

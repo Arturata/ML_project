@@ -13,7 +13,7 @@ import pandas as pd
 from scipy.special import expit
 from sklearn.metrics import log_loss, roc_auc_score
 
-from run_pairwise import ROOT, SEED, default_data_dir, differences, make_pairs, prepare_answers
+from experiments.run_pairwise import ROOT, SEED, default_data_dir, differences, make_pairs, prepare_answers
 
 
 ABLATION = ROOT / 'results' / 'pairwise' / 'ablation'

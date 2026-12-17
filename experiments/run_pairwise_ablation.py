@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from run_pairwise import ROOT, SEED, default_data_dir, differences, make_pairs, prepare_answers
+from experiments.run_pairwise import ROOT, SEED, default_data_dir, differences, make_pairs, prepare_answers
 
 
 LENGTH_FEATURES = (
